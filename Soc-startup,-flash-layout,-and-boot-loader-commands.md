@@ -1,3 +1,6 @@
+
+# SoC startup
+
 HidaV supports two modes of booting the system: NAND first, and SD/MMC first. Both modes will query a set of boot media in a pre-defined order. The boot mode selection is performed by setting a specific SoC pin (i.e. via DIP-switch or jumper). Booting from NAND is the system's default setting.
 
 |  **NAND first**  | **SD/MMC first** |
