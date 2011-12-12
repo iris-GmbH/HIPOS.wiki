@@ -20,21 +20,13 @@ mercurial autoconf automake groff libtool xterm lzma`
 
 ## Fedora based
 
-`sudo yum groupinstall "development tools";
-sudo yum install python m4 make wget curl ftp hg tar bzip2 gzip 
-unzip python-psyco perl texinfo texi2html diffstat openjade 
-docbook-style-dsssl sed docbook-style-xsl docbook-dtds 
-docbook-utils sed bc eglibc-devel ccache pcre pcre-devel quilt 
-groff linuxdoc-tools patch linuxdoc-tools cmake help2man 
-perl-ExtUtils-MakeMaker tcl-devel gettext chrpath ncurses apr 
-SDL-devel mesa-libGL-devel mesa-libGLU-devel gnome-doc-utils 
-autoconf automake libtool xterm lzma'
+`sudo yum groupinstall "development tools"`
+
+`sudo yum install python m4 make wget curl ftp hg tar bzip2 gzip unzip python-psyco perl texinfo texi2html diffstat openjade  docbook-style-dsssl sed docbook-style-xsl docbook-dtds docbook-utils sed bc eglibc-devel ccache pcre pcre-devel quilt groff linuxdoc-tools patch linuxdoc-tools cmake help2man perl-ExtUtils-MakeMaker tcl-devel gettext chrpath ncurses apr SDL-devel mesa-libGL-devel mesa-libGLU-devel gnome-doc-utils autoconf automake libtool xterm lzma`
 
 ## OpenSuSE based
 
-`sudo zypper install python gcc gcc-c++ libtool 
-subversion git chrpath automake 
-help2man diffstat texinfo mercurial wget lzma`
+`sudo zypper install python gcc gcc-c++ libtool subversion git chrpath automake help2man diffstat texinfo mercurial wget lzma`
 
 # Set up build environment from scratch
 
