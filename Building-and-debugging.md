@@ -46,6 +46,6 @@ You're now ready to bitbake your first HidaV target.
 
 There are quite a few resources on the 'net that can help you with bitbake and openembedded. Some of them are:
 
-* [The OpenEmbedded Wiki|http://wiki.openembedded.org/]
-* [The OpenEmbedded User Manual (by OpenEmbedded Team)|http://docs.openembedded.org/usermanual/usermanual.html]
-* [OpenEmbedded Guide by Example (by Javi Roman)|http://www.kernel-labs.org/files/openembedded-guide/openembedded-guide.html]
+* [[The OpenEmbedded Wiki|http://wiki.openembedded.org/]]
+* [[The OpenEmbedded User Manual (by OpenEmbedded Team)|http://docs.openembedded.org/usermanual/usermanual.html]]
+* [[OpenEmbedded Guide by Example (by Javi Roman)|http://www.kernel-labs.org/files/openembedded-guide/openembedded-guide.html]]
