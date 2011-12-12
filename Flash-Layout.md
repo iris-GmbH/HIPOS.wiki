@@ -1,1 +1,1 @@
-tbd.
+<img src="https://docs.google.com/drawings/pub?id=1CXcf7fuP4m6uZAkFEjvNosuYRNNhNq1J9gqroMLpnWc&w=1095&h=365" />
