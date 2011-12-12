@@ -49,3 +49,16 @@ There are quite a few resources on the 'net that can help you with bitbake and o
 * [[The OpenEmbedded Wiki|http://wiki.openembedded.org/]]
 * [[The OpenEmbedded User Manual (by OpenEmbedded Team)|http://docs.openembedded.org/usermanual/usermanual.html]]
 * [[OpenEmbedded Guide by Example (by Javi Roman)|http://www.kernel-labs.org/files/openembedded-guide/openembedded-guide.html]]
+
+## build or clean
+
+**Build a target**
+`bitbake <target>`
+
+Some Examples:
+
+* `bitbake u-boot` or `bitbake virtual/bootloader` will build all three HidaV boot loaders (see [[SoC startup, flash layout, and boot loader commands]])
+* `bitbake virtual/kernel` will build a designated HidaV kernel
+* `bitbake hydraip-image` will build a HidaV NAND rootfs (a read-only squashfs)
+* `bitbake hydraip-devimage` will build a HidaV SD/MMC rootfs (`tar.gz` to be unzipped on the SD Card's ext4 partition)
+
