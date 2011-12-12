@@ -39,6 +39,7 @@ When booting from SD the boot loader will wait up to 5 seconds for data traffic 
 You can start a script by issuing `run [scriptname]`, e.g. `run bootnand`.
 
 These scripts are:
+
 * `run flash_uboot` - write file `MLO.nand` from first FAT partition of SD/MMC to first bootloader partition of NAND
 * `run flash_kernel` - write file `uImage` from first FAT partition of SD/MMC to first kernel partition of NAND
 * `run flash_rootfs` - write file `rootfs.cramfs` from first FAT partition of SD/MMC to first rootfs partition of NAND
