@@ -8,18 +8,15 @@ Here are the packages you will need for various distributions. These instruction
 
 ## Ubuntu based systems
 
-{noformat}
-sudo apt-get install sed wget cvs subversion git-core coreutils \
+`sudo apt-get install sed wget cvs subversion git-core coreutils \
 unzip texi2html texinfo libsdl1.2-dev docbook-utils gawk \
 python-pysqlite2 diffstat help2man make gcc build-essential \
 g++ desktop-file-utils chrpath libgl1-mesa-dev libglu1-mesa-dev \
-mercurial autoconf automake groff libtool xterm lzma
-{noformat}
+mercurial autoconf automake groff libtool xterm lzma`
 
-h3. Fedora based
+## Fedora based
 
-{noformat}
-sudo yum groupinstall "development tools"
+`sudo yum groupinstall "development tools"
 
 sudo yum install python m4 make wget curl ftp hg tar bzip2 gzip \
 unzip python-psyco perl texinfo texi2html diffstat openjade \
@@ -28,157 +25,25 @@ docbook-utils sed bc eglibc-devel ccache pcre pcre-devel quilt \
 groff linuxdoc-tools patch linuxdoc-tools cmake help2man \
 perl-ExtUtils-MakeMaker tcl-devel gettext chrpath ncurses apr \
 SDL-devel mesa-libGL-devel mesa-libGLU-devel gnome-doc-utils \
-autoconf automake libtool xterm
-{noformat}
+autoconf automake libtool xterm lzma'
 
-h3. OpenSuSE based
+## OpenSuSE based
 
-{noformat}
-sudo zypper install python gcc gcc-c++ libtool \
+`sudo zypper install python gcc gcc-c++ libtool \
 subversion git chrpath automake \
-help2man diffstat texinfo mercurial wget
-{noformat}
+help2man diffstat texinfo mercurial wget lzma`
 
-h2. Buildumgebung einrichten:
+# Initialize build environment
 
-h3. Automatisch (mittels Skript):
+You only need to do this once for every new from-scratch build.
 
-Das Init-Skript *hidav-init.sh* ist im *METABUILD* Verzeichnis des *HydraIP* Trees zu finden. Um den kompletten Tree auszuchecken folgendes ausführen:
+**get HidaV**
 
-{noformat}
-svn checkout https://dresearchfe.jira.com/svn/HYP/trunk HYP
-{noformat}
+`git clone git://github.com/DFE/HidaV.git`
 
-Daraufhin in das soeben ausgecheckte *HYP* wechseln und das Skript ausführen:
+This will clone the HidaV project into the local sub directory `HidaV/`. Change into this directory by issuing `cd HidaV`.
 
-{noformat}
-cd HYP
-METABUILD/hidav-init.sh
-{noformat}
+**run the init script**
 
-Es wird nun ein Verzeichnis *OE-HidaV* angelegt in das die Build Umgebung heruntergeladen und eingerichtet wird. Wenn das Skript durchgelaufen muss vor jedem Build das in *OE-HidaV* enhaltene *init.sh* aufgerufen werden. Dies setzt alle wichtigen Parameter zum bauen mit bitbake.
+Run `./hidav-init.sh` in the repository root. All the git submodules (i.e. the other OE layers we're using plus an up-to-date bitbake) will be initialized and cloned. Upon completion the initialization script will report:
 
-h4. Bitbake ausführen
-
-{noformat}
-OE-HidaV/init.sh
-
-bitbake <target>
-{noformat}
-
-h3. Manuell:
-
-h4. Openembedded und Bitbake
-
-OE Core auschecken:
-
-{noformat}
-git clone git://git.openembedded.org/openembedded-core oe
-{noformat}
-
-Des weiteren wird *bitbake* benötigt. Die Umgebung erwartet diese im zuvor ausgechecktem Verzeichnis. Eine aktuelle Version kann ebenfalls via git bezogen werden:
-
-{noformat}
-oe> git clone git://git.openembedded.org/bitbake
-{noformat}
-
-Wie benötigen die Layer:
-
-* meta-openembedded
-* meta-texasinstruments
-* meta-angstrom
-
-Die benötigten Layer auschecken:
-
-{noformat}
-oe> git clone http://cgit.openembedded.org/cgit.cgi/meta-openembedded/
-oe> git clone http://git.angstrom-distribution.org/cgi-bin/cgit.cgi/meta-texasinstruments/
-oe> git clone http://git.angstrom-distribution.org/cgi-bin/cgit.cgi/meta-angstrom/
-{noformat}
-
-h4. Build System initialisieren
-
-Die Buildumgebung wird nun mit dem beigelegtem Init-Skript initialisiert (dies ist auch vor jedem Build via bitbake zu tun):
-
-{noformat}
-. ./oe-init-build-env [builddir]
-{noformat}
-
-Hier wird nun - falls nicht vorhanden - das Build-Verzeichnis angelegt (*build* als Standard oder <builddir> falls angegeben).
-
-h4. Zusammenfassung
-
-Es liegt nun folgende Struktur vor:
-
-* openembedded-core
-** bitbake
-** build
-*** conf
-**** bblayers.conf
-**** local.conf
-**** ...
-*** downloads
-*** ...
-** oe-init-build-env
-** meta\[\]
-*** classes
-*** conf
-*** recipes\[\]
-*** ...
-** ...
-
-|| build ||
-| bblayers.conf | Hier werden die zu verwendenden Layer angegeben |
-| local.conf | Konfiguration von Distro, Machine etc. |
-| Downloads | Sources landen hier |
-|| meta\[...\] ||
-| conf | Layer Konfiguration |
-| recipes | .bb Rezepte |
-
-h4. Konfiguration
-
-Weitere Layer können einfach geladen und in der *bblayers.conf* hinzugefügt werden. Die Layerpriorität ist unter *meta\[...\]/conf/layer.conf* angegeben.
-
-*bblayers.conf*
-
-{noformat}
-# LAYER_CONF_VERSION is increased each time build/conf/bblayers.conf
-# changes incompatibly
-LCONF_VERSION = "4"
-
-BBFILES ?= ""
-BBLAYERS = " \
-  --PATH--/oe/meta \
-  --PATH--/oe/meta-openembedded/meta-oe \
-  --PATH--/oe/meta-texasinstruments \
-  --PATH--/oe/meta-angstrom/ \
-  "
-{noformat}
-
-*local.conf*
-
-Folgende Einträge hinzufügen:
-
-{noformat}
-# DEMO Board
-MACHINE ??= "c6a816x-evm"
-# Productive System
-# MACHINE ??= "dm814x-evm"
-
-DISTRO   = "angstrom-2010.x"
-
-{noformat}
-
-h4. Bitbake ausführen
-
-Vor jedem bauen im *oe* Verzeichnis ausführen:
-
-{noformat}
-. ./oe-init-build-env [builddir]
-{noformat}
-
-Es kann nun wie gehabt gabaut werden:
-
-{noformat}
-bitbake <target>
-{noformat}
