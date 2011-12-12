@@ -36,7 +36,7 @@ help2man diffstat texinfo mercurial wget lzma`
 
 # Set up build environment from scratch
 
-You only need to do this once for every new from-scratch build. We've said that already, but we want to be on the safe side with you.
+You only need to do this once for every new from-scratch build. We've said that already, but we want to be on the safe side.
 
 **1. get HidaV**
 
