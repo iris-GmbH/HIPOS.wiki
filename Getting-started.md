@@ -1,6 +1,6 @@
 This page describes all the steps necessary to set up a HidaV build environment from scratch. HidaV uses OpenEmbedded for building everything. Refer to [[http://www.openembedded.org]] for more information.
 
-You need to do this only *ONCE* for every new build environment you're setting up. If you have done this already just continue to [[Building and Debugging]].
+You need to do this only *once* for every new build environment you're setting up. If you have done this already just continue to [[Building and Debugging]].
 
 # Prerequisites
 
