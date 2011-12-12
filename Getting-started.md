@@ -1,6 +1,6 @@
 This page describes all the steps necessary to set up a HidaV build environment from scratch. HidaV uses OpenEmbedded for building everything. Refer to [[http://www.openembedded.org]] for more information.
 
-You need to do this exactly *ONCE* for every new build environment you're setting up. If you have done this already just continue to [[Building and Debugging]].
+You need to do this only *ONCE* for every new build environment you're setting up. If you have done this already just continue to [[Building and Debugging]].
 
 # Prerequisites
 
@@ -34,9 +34,9 @@ autoconf automake libtool xterm lzma'
 subversion git chrpath automake 
 help2man diffstat texinfo mercurial wget lzma`
 
-# Initialize build environment
+# Set up build environment from scratch
 
-You only need to do this once for every new from-scratch build.
+You only need to do this once for every new from-scratch build. We've said that already, but we want to be on the safe side with you.
 
 **get HidaV**
 
