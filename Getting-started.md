@@ -6,7 +6,7 @@ You need to do this only *ONCE* for every new build environment you're setting u
 
 **A powerful build machine with a lot of RAM, with fast and large HDDs (SSDs preferred)**
 
-Although OpenEmbedded builds sandboxes to be reproducible and build host independent you will need some tools to kick-start OpenEmbedded's first stage. After that OE will build an extensive set of tools for compilation and cross-compilation for itself. So **prerequisite #1 is a very very fast machine, preferably with SSDs, and a lot of RAM**. Still, from-scratch builds will take several hours (so try to build incrementally).
+Although OpenEmbedded builds sandboxes to be reproducible and build host independent you will need some tools to kick-start OpenEmbedded's first stage. After that OE will build an extensive set of tools for compilation and cross-compilation for itself. No matter what machine you've got, from-scratch builds will tend to take several hours (so try to build incrementally).
 
 Here are the packages you will need for various distributions. These instructions are abbreviated excerpts from [[http://www.openembedded.org/wiki/OEandYourDistro]].
 
