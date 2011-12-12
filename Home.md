@@ -10,5 +10,3 @@ This wiki provides up-to-date documentation of our modifications and improvement
 * [[Getting started]]
 * [[HidaV OE layers]]
 * [[Building and Debugging]]
-* [[Extending Recipes]]
-* [[Adding new recipes]]
