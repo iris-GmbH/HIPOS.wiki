@@ -4,8 +4,11 @@ This wiki provides up-to-date documentation of our modifications and improvement
 
 ## Platform documentation
 * [[SoC startup, flash layout, and boot loader commands]]
+* [[File system layout]]
 
 ## Developing and debugging
 * [[Getting started]]
-* [[OpenEmbedded]]
-* [[HidaV layers]]
+* [[HidaV OE layers]]
+* [[Building and Debugging]]
+* [[Extending Recipes]]
+* [[Adding new recipes]]
