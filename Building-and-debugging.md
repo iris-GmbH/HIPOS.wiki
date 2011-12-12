@@ -50,10 +50,7 @@ There are quite a few resources on the 'net that can help you with bitbake and o
 * [[The OpenEmbedded User Manual (by OpenEmbedded Team)|http://docs.openembedded.org/usermanual/usermanual.html]]
 * [[OpenEmbedded Guide by Example (by Javi Roman)|http://www.kernel-labs.org/files/openembedded-guide/openembedded-guide.html]]
 
-## build or clean
-
-**Build a target**
-
+## build
 `bitbake <target>`
 
 This will build all dependencies of `<target>`, and then build `<target>` itself.
@@ -65,10 +62,7 @@ Some Examples:
 * `bitbake hydraip-image` will build a HidaV NAND rootfs (a read-only squashfs)
 * `bitbake hydraip-devimage` will build a HidaV SD/MMC rootfs (`tar.gz` to be unzipped on the SD Card's ext4 partition)
 
-
-
-**Clean a build**
-
+## clean
 `bitbake -c cleansstate <target>`
 
 This will remove all build artifacts and the complete source tree of `<target>`.
