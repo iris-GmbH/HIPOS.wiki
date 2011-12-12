@@ -20,8 +20,11 @@ HidaV supports two modes of booting the system: NAND first, and SD/MMC first. Bo
 
 # Flash Layout
 
+**Important** : the boot loader partition **must** only **be accessed in BCH8 HW ECC** mode. Any other mode will cause the ROM loader to fail NAND boot. ROM Loader will read BCH8 ECC data only, data written in any other format will break NAND boot. The comfort script for flashing the boot loader from SD (see below) takes care of this.
+
 The flash partitions are set up like this:
 <img src="https://docs.google.com/drawings/pub?id=1CXcf7fuP4m6uZAkFEjvNosuYRNNhNq1J9gqroMLpnWc&w=1095&h=365" />
+
 
 # The Bootloader
 
@@ -40,7 +43,7 @@ You can start a script by issuing `run [scriptname]`, e.g. `run bootnand`.
 
 These scripts are:
 
-* `run flash_uboot` - write file `MLO.nand` from first FAT partition of SD/MMC to first bootloader partition of NAND
+* `run flash_uboot` - write file `MLO.nand` from first FAT partition of SD/MMC to first bootloader partition of NAND (the script also takes care of entering BCH8 ECC mode before writing to NAND, and leaving this mode (for Hamming HW ECC) after write is finished)
 * `run flash_kernel` - write file `uImage` from first FAT partition of SD/MMC to first kernel partition of NAND
 * `run flash_rootfs` - write file `rootfs.cramfs` from first FAT partition of SD/MMC to first rootfs partition of NAND
 * `run flash_system` - run all three above commands
