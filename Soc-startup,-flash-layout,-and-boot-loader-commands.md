@@ -29,6 +29,7 @@ The flash partitions are set up like this:
 # The Bootloader
 
 HidaV uses u-boot in combination with patches from Texas Instruments for booting. U-boot's build process has been modified for HidaV. When built, there are 3 build artifacts:
+
 * `MLO`, which is the first level SD/MMC u-boot
 * `u-boot-2nd.sd`, the second stage SD/MMC u-boot
 * `MLO.nand`, which is the first level NAND u-boot
