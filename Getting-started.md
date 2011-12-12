@@ -38,7 +38,7 @@ help2man diffstat texinfo mercurial wget lzma`
 
 You only need to do this once for every new from-scratch build. We've said that already, but we want to be on the safe side with you.
 
-**get HidaV**
+**1. get HidaV**
 
 `git clone git://github.com/DFE/HidaV.git`
 
@@ -46,7 +46,7 @@ This will clone the HidaV project into the local sub directory `HidaV/`. Change 
 
 `cd HidaV`
 
-**run the init script**
+**2. run the init script**
 
 Run `./hidav-init.sh` in the repository root. All the git submodules (i.e. the other OE layers we're using plus an up-to-date bitbake) will be initialized and cloned. Upon completion the initialization script will report:
 
