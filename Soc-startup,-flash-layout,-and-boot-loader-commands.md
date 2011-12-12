@@ -18,13 +18,28 @@ HidaV supports two modes of booting the system: NAND first, and SD/MMC first. Bo
 | 3. kernel initializes the system, mounts root fs, and starts init  | 3. second stage u-boot imposes a 5 sec boot delay, waits for key press to enter maintenance operation, then executes `run bootsd`, which loads the kernel from SD/MMC |
 | | 4. kernel initializes the system, mounts root fs, and starts init |
 
+# Flash Layout
+
+The flash partitions are set up like this:
+<img src="https://docs.google.com/drawings/pub?id=1CXcf7fuP4m6uZAkFEjvNosuYRNNhNq1J9gqroMLpnWc&w=1095&h=365" />
+
 # The Bootloader
 
-HidaV uses u-boot in combination with patches from Texas Instruments for booting. U-boot's build process has been modified for HidaV, and there 
-Our bootloader does not support a
+HidaV uses u-boot in combination with patches from Texas Instruments for booting. U-boot's build process has been modified for HidaV. When built, there are 3 build artifacts:
+* `MLO`, which is the first level SD/MMC u-boot
+* `u-boot-2nd.sd`, the second stage SD/MMC u-boot
+* `MLO.nand`, which is the first level NAND u-boot
+
+**None of our boot loaders support persistent environments.** Persistent environments are a compile-time option. We don't use it. This means that if you change something in the boot environment, e.g. in the boot scripts, you will be unable to save your changes. Changes will not survive a reboot. If you would like to add commands / scripts of your own the preferred way is to add them to the sources.
 
 ## SD boot: Boot loader maintenance mode commands
 
 When booting from SD the boot loader will wait up to 5 seconds for data traffic on the first serial port. Upon key press it will enter command line mode and the boot countdown will stop. Apart from the standard u-boot commands (which you can print out by typing `help` at the prompt) HidaV u-boot has some comfort scripts compiled in; these are part of HidaV's OpenEmbedded u-boot recipe. Type `printenv` at u-boot's command prompt to see predefined scripts and environment.
 
-# 
+You can start a script by issuing `run [scriptname]`, e.g. `run bootnand`.
+
+These scripts are:
+* `run flash_uboot` - write file `MLO.nand` from first FAT partition of SD/MMC to first bootloader partition of NAND
+* `run flash_kernel` - write file `uImage` from first FAT partition of SD/MMC to first kernel partition of NAND
+* `run flash_rootfs` - write file `rootfs.cramfs` from first FAT partition of SD/MMC to first rootfs partition of NAND
+* `run flash_system` - run all three above commands
