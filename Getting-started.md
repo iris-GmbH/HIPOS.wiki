@@ -4,6 +4,8 @@ You need to do this only *ONCE* for every new build environment you're setting u
 
 # Prerequisites
 
+**A powerful build machine with a lot of RAM, with fast and large HDDs (SSDs preferred)**
+
 Although OpenEmbedded builds sandboxes to be reproducible and build host independent you will need some tools to kick-start OpenEmbedded's first stage. After that OE will build an extensive set of tools for compilation and cross-compilation for itself. So **prerequisite #1 is a very very fast machine, preferably with SSDs, and a lot of RAM**. Still, from-scratch builds will take several hours (so try to build incrementally).
 
 Here are the packages you will need for various distributions. These instructions are abbreviated excerpts from [[http://www.openembedded.org/wiki/OEandYourDistro]].
@@ -37,6 +39,8 @@ help2man diffstat texinfo mercurial wget lzma`
 # Set up build environment from scratch
 
 You only need to do this once for every new from-scratch build. We've said that already, but we want to be on the safe side.
+
+**Attention** : OpenEmbedded makes heavy use of *absolute pathnames* in all automatically generated scripts. This means that **you cannot move your build environment elsewhere after it has been initialised*. You would have to start from scratch then.
 
 **1. get HidaV**
 
