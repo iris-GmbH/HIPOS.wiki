@@ -7,6 +7,11 @@ This wiki provides up-to-date documentation of our modifications and improvement
 * [[File system layout]]
 
 ## Developing and debugging
+
+### Site Resources
 * [[Getting started]]
 * [[HidaV OE layers]]
 * [[Building and Debugging]]
+
+### Communication
+* [[Mailing list|https://groups.google.com/a/dresearch-fe.de/group/hidav-devel-list/topics]]
