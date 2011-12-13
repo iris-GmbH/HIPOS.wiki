@@ -16,17 +16,17 @@ Here are the packages you will need for various distributions. These instruction
 unzip texi2html texinfo libsdl1.2-dev docbook-utils gawk 
 python-pysqlite2 diffstat help2man make gcc build-essential 
 g++ desktop-file-utils chrpath libgl1-mesa-dev libglu1-mesa-dev 
-mercurial autoconf automake groff libtool xterm lzma`
+mercurial autoconf automake groff libtool xterm`
 
 ## Fedora based
 
 `sudo yum groupinstall "development tools"`
 
-`sudo yum install python m4 make wget curl ftp hg tar bzip2 gzip unzip python-psyco perl texinfo texi2html diffstat openjade  docbook-style-dsssl sed docbook-style-xsl docbook-dtds docbook-utils sed bc eglibc-devel ccache pcre pcre-devel quilt groff linuxdoc-tools patch linuxdoc-tools cmake help2man perl-ExtUtils-MakeMaker tcl-devel gettext chrpath ncurses apr SDL-devel mesa-libGL-devel mesa-libGLU-devel gnome-doc-utils autoconf automake libtool xterm lzma`
+`sudo yum install python m4 make wget curl ftp hg tar bzip2 gzip unzip python-psyco perl texinfo texi2html diffstat openjade  docbook-style-dsssl sed docbook-style-xsl docbook-dtds docbook-utils sed bc eglibc-devel ccache pcre pcre-devel quilt groff linuxdoc-tools patch linuxdoc-tools cmake help2man perl-ExtUtils-MakeMaker tcl-devel gettext chrpath ncurses apr SDL-devel mesa-libGL-devel mesa-libGLU-devel gnome-doc-utils autoconf automake libtool xterm`
 
 ## OpenSuSE based
 
-`sudo zypper install python gcc gcc-c++ libtool subversion git chrpath automake help2man diffstat texinfo mercurial wget lzma`
+`sudo zypper install python gcc gcc-c++ libtool subversion git chrpath automake help2man diffstat texinfo mercurial wget`
 
 # Set up build environment from scratch
 
