@@ -17,7 +17,7 @@ The easiest way to stay up-to-date with your source tree and to initialize your 
 
 `source hidav-init.sh .`
 
-- or, if you prefer symmetry - 
+ \- or, if you prefer symmetry - 
 
 `. hidav-init.sh .`
 
