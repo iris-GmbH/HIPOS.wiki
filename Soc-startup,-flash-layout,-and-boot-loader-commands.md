@@ -31,10 +31,7 @@ The flash partitions are set up like this:
 
 # SD / MMC
 
-<table border="0"><tr><td>
-SD / MMC boot will start the "development" system. It consists of a (small) FAT partition which holds at least `MLO`, `u-boot-2nd.sd`, and `uImage`. If you want to (re-)flash the system you will also need `MLO.nand` and `rootfs.squashfs`.
-</td><td>
- <img style="float:right" src="https://docs.google.com/drawings/pub?id=1Vjv1zDPw-HXpBovI3PAHEGYbYACE3b-13AjtD8vVtog&w=339&h=225"></td></tr></table>
+<table><tr><td> SD / MMC boot will start the "development" system. It consists of a (small) FAT partition which holds at least `MLO`, `u-boot-2nd.sd`, and `uImage`. If you want to (re-)flash the system you will also need `MLO.nand` and `rootfs.squashfs`. </td><td> <img src="https://docs.google.com/drawings/pub?id=1Vjv1zDPw-HXpBovI3PAHEGYbYACE3b-13AjtD8vVtog&w=339&h=225" /> </td> </tr> </table>
 
 # The Bootloader
 
