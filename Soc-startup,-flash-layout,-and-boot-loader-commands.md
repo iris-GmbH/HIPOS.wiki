@@ -27,13 +27,14 @@ NAND boot will start the "production" system.
 **Important** : the boot loader partition **must** only **be accessed in BCH8 HW ECC** mode. Any other mode will cause the ROM loader to fail NAND boot. ROM Loader will read BCH8 ECC data only, data written in any other format will break NAND boot. The comfort script for flashing the boot loader from SD (see below) takes care of this.
 
 The flash partitions are set up like this:
-<span style="float:right;"> <img src="https://docs.google.com/drawings/pub?id=1CXcf7fuP4m6uZAkFEjvNosuYRNNhNq1J9gqroMLpnWc&w=1095&h=365" /></span>
+<img src="https://docs.google.com/drawings/pub?id=1CXcf7fuP4m6uZAkFEjvNosuYRNNhNq1J9gqroMLpnWc&w=1095&h=365" />
 
 # SD / MMC
 
+<table border="0"><tr><td>
 SD / MMC boot will start the "development" system. It consists of a (small) FAT partition which holds at least `MLO`, `u-boot-2nd.sd`, and `uImage`. If you want to (re-)flash the system you will also need `MLO.nand` and `rootfs.squashfs`.
-
-<img src="https://docs.google.com/drawings/pub?id=1Vjv1zDPw-HXpBovI3PAHEGYbYACE3b-13AjtD8vVtog&w=481&h=337" />
+</td><td>
+ <img style="float:right" src="https://docs.google.com/drawings/pub?id=1Vjv1zDPw-HXpBovI3PAHEGYbYACE3b-13AjtD8vVtog&w=339&h=225"></td></tr></table>
 
 # The Bootloader
 
