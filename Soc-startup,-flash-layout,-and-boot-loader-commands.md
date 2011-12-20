@@ -1,4 +1,4 @@
-# SoC startup
+# SoC startup, System boot, Boot device layout, and Bootloader commands
 
 HidaV supports two modes of booting the system: NAND first, and SD/MMC first. Both modes will query a set of boot media in a pre-defined order. The boot mode selection is performed by setting a specific SoC pin (i.e. via DIP-switch or jumper). Booting from NAND is the system's default setting.
 
@@ -18,13 +18,22 @@ HidaV supports two modes of booting the system: NAND first, and SD/MMC first. Bo
 | 3. kernel initializes the system, mounts root fs, and starts init  | 3. second stage u-boot imposes a 5 sec boot delay, waits for key press to enter maintenance operation, then executes `run bootsd`, which loads the kernel from SD/MMC |
 | | 4. kernel initializes the system, mounts root fs, and starts init |
 
-# Flash Layout
+NAND boot is used for everyday device operation. It is optimized for speed. SD/MMC boot is used for development and maintenance.
+
+# NAND Flash Layout
+
+NAND boot will start the "production" system.
 
 **Important** : the boot loader partition **must** only **be accessed in BCH8 HW ECC** mode. Any other mode will cause the ROM loader to fail NAND boot. ROM Loader will read BCH8 ECC data only, data written in any other format will break NAND boot. The comfort script for flashing the boot loader from SD (see below) takes care of this.
 
 The flash partitions are set up like this:
 <img src="https://docs.google.com/drawings/pub?id=1CXcf7fuP4m6uZAkFEjvNosuYRNNhNq1J9gqroMLpnWc&w=1095&h=365" />
 
+# SD / MMC
+
+SD / MMC boot will start the "development" system. It consists of a (small) FAT partition which holds at least `MLO`, `u-boot-2nd.sd`, and `uImage`. If you want to (re-)flash the system you will also need `MLO.nand` and `rootfs.squashfs`.
+
+<img src="https://docs.google.com/drawings/pub?id=1Vjv1zDPw-HXpBovI3PAHEGYbYACE3b-13AjtD8vVtog&w=481&h=337" />
 
 # The Bootloader
 
