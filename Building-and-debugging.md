@@ -55,8 +55,8 @@ Some Examples:
 
 * `bitbake u-boot` or `bitbake virtual/bootloader` will build all three HidaV boot loaders (see [[SoC startup, flash layout, and boot loader commands]])
 * `bitbake virtual/kernel` will build a designated HidaV kernel
-* `bitbake hydraip-image` will build a HidaV NAND rootfs (a read-only squashfs)
-* `bitbake hydraip-devimage` will build a HidaV SD/MMC rootfs (`tar.gz` to be unzipped on the SD Card's ext4 partition)
+* `bitbake hidav-image` will build a HidaV NAND rootfs (a read-only squashfs)
+* `bitbake hidav-devimage` will build a HidaV SD/MMC rootfs (`tar.gz` to be unzipped on the SD Card's ext4 partition)
 
 ## clean
 `bitbake -c cleansstate <target>`
