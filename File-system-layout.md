@@ -17,4 +17,7 @@ tbd
 
 # Safe upgrades with fallback partitions
 ## kernel upgrade
+tbd
+
 ## root fs upgrade
+tbd
