@@ -12,7 +12,7 @@ In the future this file system layout will be used to provide snapshot and rollb
 ## Working with snapshots
 tbd
 
-## Casting a new squashfs from the current overlay in the spare rootfs partition
+## Casting a new squashfs from the current overlay into the spare rootfs partition
 tbd
 
 # Safe upgrades with fallback partitions
