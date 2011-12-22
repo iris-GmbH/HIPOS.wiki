@@ -33,3 +33,14 @@ tbd
 
 ## root fs upgrade
 tbd
+
+# Overlay Implementation details
+All overlays reside in a dynamic UBIFS (default `application_fs` on `/dev/ubi0_0`) on a static UBI partition (default `/dev/ubi0`) inside a memory technology device partition (default `/dev/mtd5`).
+
+HidaV supports multiple, stacked layers - this is how we provide snapshot functionality. Only the topmost layer is read/write. In the storage back-end (i.e. in UBIFS) `rootfs-overlay` uses the top level directory `rootfs` in which all the layers are maintained:
+
+* `rootfs/0/` contains the first layer (always present)
+* `rootfs/1` would contain the second layer, if present
+* `rootfs/2` would contain the third layer, if present
+
+In the above example `rootfs/2` would be the topmost layer and only `rootfs/2` would be writable.
