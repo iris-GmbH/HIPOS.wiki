@@ -3,7 +3,7 @@ HidaV uses a read-only root file system (squashfs). On top of the r/o squashfs w
 
 The HidaV package `rootfs-overlay` implements this functionality.
 
-The top level root mount is a writable AUFS layer. Below that may be one or more readonly AUFS layers, and below this is the original root, a readonly squashfs. AUFS is a transparent file system (see http://aufs.sourceforge.net/). In contrast to other, opaque file systems you can see "through" the AUFS layer when AUFS was mounted on top of another FS. So if you mount an AUFS *over* your actual readonly root you will end up with a read/write root, where AUFS tracks all the changes to the original root file system.
+The top level root mount is a writable AUFS layer. Below that may be one or more readonly AUFS layers, and below this is the original root, a readonly squashfs. AUFS is a transparent file system (see http://aufs.sourceforge.net/). In contrast to other, opaque file systems you can see "through" the AUFS layer when AUFS was mounted on top of another FS. So if you mount an AUFS *on top of* your actual readonly root you will end up with a read/write root, where AUFS tracks all the changes to the original root file system.
 
 AUFS does copy-on-write, so every time a file is created or changed, AUFS will "copy up" the changes into the AUFS layer. When a file is deleted, AUFS will track this with a "whiteout", so the file from the FS below will disappear in the AUFS layer.
 
