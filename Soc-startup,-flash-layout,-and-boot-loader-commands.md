@@ -53,5 +53,5 @@ These scripts are:
 
 * `run flash_uboot` - write file `MLO.nand` from first FAT partition of SD/MMC to first bootloader partition of NAND (the script also takes care of entering BCH8 ECC mode before writing to NAND, and leaving this mode (for Hamming HW ECC) after write is finished)
 * `run flash_kernel` - write file `uImage` from first FAT partition of SD/MMC to first kernel partition of NAND
-* `run flash_rootfs` - write file `rootfs.squashfs` from first FAT partition of SD/MMC to first rootfs partition of NAND
+* `run flash_rootfs` - write file `hidav-root-fs.squashfs` from first FAT partition of SD/MMC to first rootfs partition of NAND
 * `run flash_system` - run all three above commands
