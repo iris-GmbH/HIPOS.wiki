@@ -14,9 +14,9 @@ HidaV supports two modes of booting the system: NAND first, and SD/MMC first. Bo
 
 | **NAND boot**    |  **SD/MMC boot** |
 |------------------|------------------|
-| 1. ROM Loader (fixed; part of the hardware) loads first stage u-boot from NAND | 1. ROM loader loads from SD/MMC |
-| 2. first stage u-boot executes `run bootnand`, which loads kernel from NAND w/o delay | 2. first stage u-boot executes `run boot2nd`, which loads second stage u-boot  |
-| 3. kernel initializes the system, mounts root fs, and starts init  | 3. second stage u-boot imposes a 5 sec boot delay, waits for key press to enter maintenance operation, then executes `run bootsd`, which loads the kernel from SD/MMC |
+| 1. ROM Loader (fixed; part of the hardware) loads first stage u-boot (`MLO.nand`) from NAND | 1. ROM loader loads file `MLO` from first FAT partition of SD/MMC |
+| 2. first stage u-boot executes `run bootnand`, which loads kernel (`uImage`) from NAND w/o delay | 2. first stage u-boot executes `run boot2nd`, which loads second stage u-boot (file `u-boot-2nd.sd`) from first FAT partition of SD/MMC |
+| 3. kernel initializes the system, mounts root fs, and starts init  | 3. second stage u-boot imposes a 5 sec boot delay, waits for key press to enter maintenance operation, then executes `run bootsd`, which loads the kernel (file `uImage`) from SD/MMC |
 | | 4. kernel initializes the system, mounts root fs, and starts init |
 
 NAND boot is used for everyday device operation. It is optimized for speed. SD/MMC boot is used for development and maintenance.
@@ -29,6 +29,13 @@ NAND boot will start the "production" system.
 
 The flash partitions are set up like this:
 <img src="https://docs.google.com/drawings/pub?id=1CXcf7fuP4m6uZAkFEjvNosuYRNNhNq1J9gqroMLpnWc&w=1095&h=365" />
+
+<table><tr><td> <code>mtd0</code> </td><td> The boot loader is a NAND-enabled U-Boot with a TI ROM Loader header (which adds a basic LENGTH and LOAD ADDR prefix to the binary). It resides in raw flash and must be at offset 0x00 in order for the ROM loader to find it. </td></tr>
+<tr><td> <code>mtd1</code>, <code>mtd2</code> </td><td> There are two kernel partitions to enable safe kernel upgrades in the field. The kernels reside in raw flash, too.  </td></tr>
+<tr><td> <code>mtd3</code>, <code>mtd4</code> </td><td> These two partitions hold a read-only root file system. Having two partitions enables us to do safe field upgrades as well to "cast" a writable overlay root of one partition into a squashfs and write it to the other partition. </td></tr>
+<tr><td> <code>mtd5</code> </td><td> The file system on this partition stores AUFS diff data of the writable overlays. </td></tr> </table>
+
+Learn more about how these partitions are used by HidaV: [[File system layout]].
 
 # SD / MMC
 
