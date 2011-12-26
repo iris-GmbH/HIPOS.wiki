@@ -1,5 +1,5 @@
 # Root file system and writable root overlay
-HidaV uses a read-only root file system (squashfs). On top of the r/o squashfs we provide a writable AUFS overlay (Another Union FS) so users can change and extend the system, e.g. by installing additional software packages. See the project pages on http://aufs.sourceforge.net/ for more information on AUFS.
+HidaV's file system employs a layered architecture, combining a readonly root file system (squashfs) with a AUFS overlay to provide for modification so users can change and extend the system, e.g. by installing additional software packages. Multiple mounted AUFS overlays realize snapshot capability. See the AUFS project pages on http://aufs.sourceforge.net/ for more information on AUFS.
 
 The HidaV package `rootfs-overlay` implements this functionality.
 
