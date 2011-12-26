@@ -2,12 +2,12 @@
 
 HidaV supports two modes of booting the system: NAND first, and SD/MMC first. Both modes will query a set of boot media in a pre-defined order. The boot mode selection is performed by setting a specific SoC pin (i.e. via DIP-switch or jumper). Booting from NAND is the system's default setting.
 
-|  **NAND first**  | **SD/MMC first** |
-|------------------|------------------|
-| 1. NAND          | 1. SD/MMC        |
-| 2. NANDi2c       | 2. SPI           |
-| 3. MMC           | 3. UART          |
-| 4. UART          | 4. EMAC          |
+| **Boot mode setting** | **1st Boot device** | **2nd Boot device** | **3rd Boot device** | **4th Boot device** |
+|-----------------------|---------------------|---------------------|---------------------|--------------------------|
+| **NAND first**        | 1. NAND    | 2. NANDi2c | 3. SD/MMC | 4. UART |
+| **SD/MMC first**      | 1. SD/MMC  | 2. SPI     | 3. UART   | 4. EMAC |
+
+The ROM loader will commence system startup from the first valid boot device identified. Please consult Texas Instruments' Technical Reference Manual on how a boot device is identified valid. 
 
 
 **HidaV uses a three-stage boot process when booting from NAND, and a four-stage boot process when booting from SD/MMC.**
