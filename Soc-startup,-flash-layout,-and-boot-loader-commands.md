@@ -9,9 +9,10 @@ HidaV supports two modes of booting the system: NAND first, and SD/MMC first. Bo
 | 3. MMC           | 3. UART          |
 | 4. UART          | 4. EMAC          |
 
-**HidaV uses a three-stage boot process when booting from NAND, and a four-stage boot process when booting from SD/MMC**
 
-|  **NAND**        |       **SD/MMC** |
+**HidaV uses a three-stage boot process when booting from NAND, and a four-stage boot process when booting from SD/MMC.**
+
+| **NAND boot**    |  **SD/MMC boot** |
 |------------------|------------------|
 | 1. ROM Loader (fixed; part of the hardware) loads first stage u-boot from NAND | 1. ROM loader loads from SD/MMC |
 | 2. first stage u-boot executes `run bootnand`, which loads kernel from NAND w/o delay | 2. first stage u-boot executes `run boot2nd`, which loads second stage u-boot  |
