@@ -30,9 +30,9 @@ NAND boot will start the "production" system.
 The flash partitions are set up like this:
 <img src="https://docs.google.com/drawings/pub?id=1CXcf7fuP4m6uZAkFEjvNosuYRNNhNq1J9gqroMLpnWc&w=1095&h=365" />
 
-* Kernel MTD partition tables for TI's 8148 platform are defined in the linux kernel source tree at `arch/arm/mach-omap2/board-ti8148evm.c`.
+* Kernel MTD partition tables for TI's 8148 platform are defined in the linux kernel source tree at `arch/arm/mach-omap2/board-ti8148evm.c`. 
 ** The HidaV layer maintains its patch to the file mentioned above (which introduces HidaV's partition layout) at `meta-hidav/recipes-extension/linux/files/hidav-flash-partition-settings-ti814x.patch`
-* U-boot only uses offsets to kernel and root fs in its compiled-in boot script; see `include/configs/ti8148_evm.h` in the U-Boot source tree
+* U-boot only uses offsets to kernel and root fs in its compiled-in boot script; see `include/configs/ti8148_evm.h` in the U-Boot source tree. 
 ** HidaV's patch to introduce our specific scripts and offsets to U-Boot is at `meta-hidav/recipes-extension/u-boot/files/hidav-uboot-default-settings.patch`
 
 <table><tr><td> <code>mtd0</code> </td><td> The boot loader is a NAND-enabled U-Boot with a TI ROM Loader header (which adds a basic LENGTH and LOAD ADDR prefix to the binary). It resides in raw flash and must be at offset 0x00 in order for the ROM loader to find it. </td></tr>
