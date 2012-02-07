@@ -30,7 +30,9 @@ NAND boot will start the "production" system.
 The flash partitions are set up like this:
 <img src="https://docs.google.com/drawings/pub?id=1CXcf7fuP4m6uZAkFEjvNosuYRNNhNq1J9gqroMLpnWc&w=1095&h=365" />
 
-<table><tr><td> <code>mtd0</code> </td><td> The boot loader is a NAND-enabled U-Boot with a TI ROM Loader header (which adds a basic LENGTH and LOAD ADDR prefix to the binary). It resides in raw flash and must be at offset 0x00 in order for the ROM loader to find it. </td></tr>
+<table>
+<tr><td> <code>mtd0</code> </td><td> The boot loader is a NAND-enabled U-Boot with a TI ROM Loader header (which adds a basic LENGTH and LOAD ADDR prefix to the binary). It resides in raw flash and must be at offset 0x00 in order for the ROM loader to find it. </td></tr>
+<tr><td> <code>mtd1</code> </td><td> The boot configuration helps the boot loader to determine which kernel to boot and which root fs to tell the kernel to use. See [[Safe Update and boot fallbacks]] for more information. </td></tr>
 <tr><td> <code>mtd1</code>, <code>mtd2</code> </td><td> There are two kernel partitions to enable safe kernel upgrades in the field. The kernels reside in raw flash, too.  </td></tr>
 <tr><td> <code>mtd3</code>, <code>mtd4</code> </td><td> These two partitions hold a read-only root file system. Having two partitions enables us to do safe field upgrades as well to "cast" a writable overlay root of one partition into a squashfs and write it to the other partition. </td></tr>
 <tr><td> <code>mtd5</code> </td><td> The file system on this partition stores AUFS diff data of the writable overlays. </td></tr> </table>
