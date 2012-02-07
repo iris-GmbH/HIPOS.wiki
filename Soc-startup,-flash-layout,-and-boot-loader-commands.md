@@ -30,6 +30,11 @@ NAND boot will start the "production" system.
 The flash partitions are set up like this:
 <img src="https://docs.google.com/drawings/pub?id=1CXcf7fuP4m6uZAkFEjvNosuYRNNhNq1J9gqroMLpnWc&w=1095&h=365" />
 
+* Kernel MTD partition tables for TI's 8148 platform are defined in the linux kernel source tree at `arch/arm/mach-omap2/board-ti8148evm.c`.
+** The HidaV layer maintains its patch to the file mentioned above (which introduces HidaV's partition layout) at `meta-hidav/recipes-extension/linux/files/hidav-flash-partition-settings-ti814x.patch`
+* U-boot only uses offsets to kernel and root fs in its compiled-in boot script; see `include/configs/ti8148_evm.h` in the U-Boot source tree
+** HidaV's patch to introduce our specific scripts and offsets to U-Boot is at `meta-hidav/recipes-extension/u-boot/files/hidav-uboot-default-settings.patch`
+
 <table><tr><td> <code>mtd0</code> </td><td> The boot loader is a NAND-enabled U-Boot with a TI ROM Loader header (which adds a basic LENGTH and LOAD ADDR prefix to the binary). It resides in raw flash and must be at offset 0x00 in order for the ROM loader to find it. </td></tr>
 <tr><td> <code>mtd1</code>, <code>mtd2</code> </td><td> There are two kernel partitions to enable safe kernel upgrades in the field. The kernels reside in raw flash, too.  </td></tr>
 <tr><td> <code>mtd3</code>, <code>mtd4</code> </td><td> These two partitions hold a read-only root file system. Having two partitions enables us to do safe field upgrades as well to "cast" a writable overlay root of one partition into a squashfs and write it to the other partition. </td></tr>
