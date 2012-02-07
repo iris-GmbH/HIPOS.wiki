@@ -35,14 +35,14 @@ The flash partitions are set up like this:
 <tr><td> <code>mtd3</code>, <code>mtd4</code> </td><td> These two partitions hold a read-only root file system. Having two partitions enables us to do safe field upgrades as well to "cast" a writable overlay root of one partition into a squashfs and write it to the other partition. </td></tr>
 <tr><td> <code>mtd5</code> </td><td> The file system on this partition stores AUFS diff data of the writable overlays. </td></tr> </table>
 
-## Partition definition in kernel and boot loader
+### Partition definition in kernel and boot loader
 
 * Kernel MTD partition tables for TI's 8148 platform are defined in the linux kernel source tree at `arch/arm/mach-omap2/board-ti8148evm.c`. 
 * The HidaV layer maintains its patch to the file mentioned above (which introduces HidaV's partition layout) at `meta-hidav/recipes-extension/linux/files/hidav-flash-partition-settings-ti814x.patch`
 * U-boot only uses offsets to kernel and root fs in its compiled-in boot script; see `include/configs/ti8148_evm.h` in the U-Boot source tree. 
 * HidaV's patch to introduce our specific scripts and offsets to U-Boot is at `meta-hidav/recipes-extension/u-boot/files/hidav-uboot-default-settings.patch`
 
-## More information on how the partitions are used
+### More information on how the partitions are used
 
 * [[Safe Update and boot fallbacks]] has imformation about how HidaV determines which kernel / root FS to boot, and how safe upgrades are performed. 
 * [[File system layout]] describes how the root FS and application FS partitions are used to provide root fs snapshot capability.
