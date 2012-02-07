@@ -7,7 +7,7 @@ The top level root mount, i.e. the one you will be working with, is a writable A
 
 <img src="https://docs.google.com/drawings/pub?id=1V3xF-gl3_lCFa9oL2gxxKsPzDG3lwMCP1okaK5hFmjs&w=692&h=369">
 
-Refer to [[SoC startup, flash layout, and boot loader commands]] for more information about flash partitioning.
+Refer to [[SoC startup, flash layout, and boot loader commands]] for more information about flash partitioning. 
 
 AUFS does copy-on-write, so every time a file is created or changed, AUFS will "copy up" the changes into the AUFS layer. When a file is deleted, AUFS will track this with a "whiteout", so the file from the FS below will disappear in the AUFS layer.
 
@@ -29,13 +29,6 @@ as well as snapshot maintenance scripts
 tbd
 
 ## Casting a new squashfs from the current overlay into the spare rootfs partition
-tbd
-
-# Safe upgrades with fallback partitions
-## kernel upgrade
-tbd
-
-## root fs upgrade
 tbd
 
 # Overlay Implementation details
