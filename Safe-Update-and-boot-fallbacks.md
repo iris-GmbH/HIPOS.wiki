@@ -62,3 +62,38 @@ The new image is now the default known good image.
 2. The remaining image combination with the freshest epoch is then booted.
 
 ## Linux Userspace Tools
+HidaV provides Linux userspace tools for viewing and maintaining image health information. This tooling is e.g. used by the image update scripts.
+
+### bootconfig - show and set boot configuration
+
+    $ bootconfig help
+      bootconfig - show and set HidaV boot configuration
+      Usage:
+      bootconfig                      Show current boot configuration
+      bootconfig set-kernel <mtd>     Generate new boot configuration which sets <mtd>
+                                       to contain the latest kernel image. Clear all flags.
+                                       Write results to boot config partition.
+      bootconfig set-rootfs <mtd>     Generate new boot configuration which sets <mtd>
+                                       to contain the latest root FS image. Clear all flags.
+                                       Write results to boot config partition.
+
+    $ bootconfig
+      image name      MTD partition   epoch   Flags
+      current-kernel:  3              56677   B O
+      old-kernel:      2              56676   B -
+      current-root:    4              76      B O
+      old-root:        5              75      - -
+
+    $ bootconfig set-kernel mtd2
+      image name      MTD partition   epoch   Flags
+      current-kernel:  2              56678   - -
+      old-kernel:      3              56677   B O
+      current-root:    4              76      B O
+      old-root:        5              75      - -
+
+    $ bootconfig set-rootfs mtd4
+      image name      MTD partition   epoch   Flags
+      current-kernel:  2              56678   - -
+      old-kernel:      3              56677   B O
+      current-root:    4              76      - -
+      old-root:        5              75      - -
