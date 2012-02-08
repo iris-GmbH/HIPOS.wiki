@@ -41,10 +41,24 @@ When a new image (kernel or root FS) is installed (e.g. via the package manager 
 4. The new boot config block is written to the *next* NAND erase block (modulo the number of erase blocks in 
    the boot config partition).
 
-## Workflow when booting a new image the first time
-
+## Workflow when booting a new image for the first time
+1. The boot loader determines which image combination (i.e. kernel + root fs) to boot. It reads all the 
+   boot config blocks and determines the freshest epoch value from all kernel and root fs boot info 
+   entries. Boot info entries with **B** == "0", **H** == "1" (image sanity fault) and with **B** == "1", 
+   **H** == "0" (illegal state) are discarded.
+2. If **B** == "1" in one or both boot info entries then **B** is set to "0" by the boot loader.
+3. The images are then booted.
+4. After the firmware application has passed its self-tests (e.g. checking firmware CRC, or completing 
+   automated integration and system tests), or after it ran a satisfying amount of time without crashing,
+   the firmware marks itself sane. It determines the current boot config and modifies the corresponding
+   boot info entry / entries by writing a "0" to the **H** bit.
+The new image is now the default known good image.
 
 ## Workflow for a regular boot
-TBD
+1. The boot loader determines which image combination (i.e. kernel + root fs) to boot. It reads all the 
+   boot config blocks and determines the freshest epoch value from all kernel and root fs boot info 
+   entries. Boot info entries with **B** == "0", **H** == "1" (image sanity fault) and with **B** == "1", 
+   **H** == "0" (illegal state) are discarded.
+2. The remaining image combination with the freshest epoch is then booted.
 
 ## Linux Userspace Tools
