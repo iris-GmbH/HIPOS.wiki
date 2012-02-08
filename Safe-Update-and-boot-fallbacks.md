@@ -85,6 +85,8 @@ HidaV provides Linux userspace tools for viewing and maintaining image health in
       old-root:        5              75      - -
 
     $ bootconfig set-kernel mtd2
+      Setting current kernel to mtd2.
+      Writing to NAND...
       image name      MTD partition   epoch   Flags
       current-kernel:  2              56678   - -
       old-kernel:      3              56677   B O
@@ -92,6 +94,8 @@ HidaV provides Linux userspace tools for viewing and maintaining image health in
       old-root:        5              75      - -
 
     $ bootconfig set-rootfs mtd4
+      Setting current root FS to mtd4.
+      Writing to NAND...
       image name      MTD partition   epoch   Flags
       current-kernel:  2              56678   - -
       old-kernel:      3              56677   B O
