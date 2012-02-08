@@ -5,7 +5,7 @@ This wiki provides up-to-date documentation of our modifications and improvement
 ## Platform documentation
 * [[SoC startup, flash layout, and boot loader commands]] has information on system startup, NAND/SDCard partitioning, the Bootloader, and how to flash the system from SDCard
 * [[Safe Update and boot fallbacks]] describes HidaV's safe update procedure.
-* [[File system layout]] explains the concept of HidaV's root fs shapshot capabilities.
+* [[File system layout]] explains the concept of HidaV's root fs snapshot capabilities.
 
 ## Developing and debugging
 
