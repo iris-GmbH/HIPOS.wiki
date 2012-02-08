@@ -28,7 +28,9 @@ A boot info consists of:
   passed).
 
 ## Workflow when installing a new image
+
 When a new image (kernel or root FS) is installed (e.g. via the package manager using HidaV's `rootfs` or `kernel` packages) the following procedure applies:
+
 1. Installer scripts determine which partition to use: the image is written to the partition which the
    system has currently not been booted into.
 2. All the boot config blocks are read from the boot config partition. The most recent epoch for the type of
