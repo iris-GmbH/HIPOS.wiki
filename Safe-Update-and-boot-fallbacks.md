@@ -4,9 +4,9 @@ HidaV provides a distinct image update procedure and implements fallback mechani
 
 To provide for a safe update there are two image partitions each, for both the kernel and the root file system. Every time at system start-up the boot loader determines which kernel and which root FS are most current and are healthy. This way only sane images are booted.
 
-The information on image freshness and image sanity is stored redundantly in boot config blocks in a separate partition. If there is no information at all then the boot loader defaults with booting kernel #1, rootfs #1.
+The information on image freshness and image sanity is stored redundantly in a ring buffer in a separate partition. If there is no information at all then the boot loader defaults with booting kernel #1, rootfs #1.
 
-When installing an update the update procedure writes the new image in the partition that was not currently booted by the boot loader. After the update succeeded an additional boot config block is written qualifying the new partition for the most current one. Boot config block writes work in an "append only" fashion so if a write fails then the previous boot config is still usable.
+When installing an update the update procedure writes the new image in the partition that was not currently booted by the boot loader. After the update succeeded an additional boot config block is written qualifying the new partition for the most current one. Boot config blocks are appended to a ring buffer, so the last valid configuration is never overwritten. The new configuration is qualified by it's epoch value.
 
 <img src="https://docs.google.com/drawings/pub?id=1P7886p0_DM3hhUtVNVo4lAhfNaR-uSWnLLyqqggQchM&w=864&h=623" />
 
