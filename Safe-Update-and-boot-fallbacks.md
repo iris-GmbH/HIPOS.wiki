@@ -10,12 +10,18 @@ When installing an update the update procedure writes the new image in the parti
 
 <img src="https://docs.google.com/drawings/pub?id=1P7886p0_DM3hhUtVNVo4lAhfNaR-uSWnLLyqqggQchM&w=864&h=623" />
 
-One boot config is stored per erase block at the start of the erase block. A boot config consists of four boot info entries, one entry for each image. The images are kernel1, kernel2, rootfs1, rootfs2.
+One boot config is stored per erase block at the start of the erase block.
+A boot config block consists of:
 
-Additionally, an epoch value is stored, determining this block's freshness. The most current block features the highest epoch value. The boot config block also has a time stamp value. This field is purely informational and is set to the time this block has been written to the flash. It is in the standard Unix timestamp format, i.e. seconds since Jan 1 1970.
+* An epoch value, determining this block's freshness. The most current block features the highest epoch
+  value. Epochs start at 1.
+* A time stamp value. This field is purely informational and is set to the time this block has been written 
+  to the flash. It is in the standard Unix timestamp format, i.e. seconds since Jan 1 1970.
+* Four boot info entries, one entry for each image. The images are kernel1, kernel2, rootfs1, rootfs2.
 
 A boot info consists of:
 
+* A portion, 6 bit, reserved for future use. Don't read from, or write to, this portion.
 * A **nB** bit marking the image as "this has been booted at least once". The bit is *negated*, so "0" means
   the image has been booted, and "1" means it hasn't. The reason for this has to do with the way NAND erases
   and NAND writes work. When a new boot info is generated, this bit is "1", i.e. "image has never been
