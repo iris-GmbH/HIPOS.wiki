@@ -12,7 +12,7 @@ When installing an update the update procedure writes the new image in the parti
 
 One boot config is stored per erase block at the start of the erase block. A boot config consists of four boot info entries, one entry for each image. The images are kernel1, kernel2, rootfs1, rootfs2.
 
-Additionally, an epoch value is stored, determining this block's freshness. The most current block features the highest epoch value. The boot config block also has a time stamp value. This field is purely informational and is set to the time this block has been written to the flash.
+Additionally, an epoch value is stored, determining this block's freshness. The most current block features the highest epoch value. The boot config block also has a time stamp value. This field is purely informational and is set to the time this block has been written to the flash. It is in the standard Unix timestamp format, i.e. seconds since Jan 1 1970.
 
 A boot info consists of:
 
