@@ -81,26 +81,26 @@ HidaV provides Linux userspace tools for viewing and maintaining image health in
                                        Write results to boot config partition.
 
     $ bootconfig
-      image name      MTD partition   epoch   Flags
-      current-kernel:  3              56677   B O
-      old-kernel:      2              56676   B -
-      current-root:    4              76      B O
-      old-root:        5              75      - -
+      epoch: 56677
+      written: Mon Jan  2 01:07:41 UTC 2012
+      image name      MTD partition   Flags
+      kernel:          3               B O
+      root fs:         5               B O
 
     $ bootconfig set-kernel mtd2
       Setting current kernel to mtd2.
       Writing to NAND...
-      image name      MTD partition   epoch   Flags
-      current-kernel:  2              56678   - -
-      old-kernel:      3              56677   B O
-      current-root:    4              76      B O
-      old-root:        5              75      - -
+      epoch: 56678
+      written: Tue Feb 28 09:42:16 UTC 2012
+      image name      MTD partition   Flags
+      kernel:          2               - -
+      root fs:         4               B O
 
     $ bootconfig set-rootfs mtd4
       Setting current root FS to mtd4.
       Writing to NAND...
-      image name      MTD partition   epoch   Flags
-      current-kernel:  2              56678   - -
-      old-kernel:      3              56677   B O
-      current-root:    4              76      - -
-      old-root:        5              75      - -
+      epoch: 56679
+      written: Wed Mar 28 14:33:53 UTC 2012
+      image name      MTD partition   Flags
+      kernel:          2               - -
+      root fs:         4               - -
