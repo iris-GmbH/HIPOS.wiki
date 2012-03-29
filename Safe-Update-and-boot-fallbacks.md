@@ -84,24 +84,24 @@ HidaV provides Linux userspace tools for viewing and maintaining image health in
     $ bootconfig
       epoch: 56677
       written: Mon Jan  2 01:07:41 UTC 2012
-      image name      MTD partition   Flags
-      kernel:          3               B O
-      root fs:         5               B O
+      image name      MTD   Flags
+      kernel           3     B O
+      root fs          5     B O
 
     $ bootconfig set-kernel mtd2
       Setting current kernel to mtd2.
       Writing to NAND...
       epoch: 56678
       written: Tue Feb 28 09:42:16 UTC 2012
-      image name      MTD partition   Flags
-      kernel:          2               - -
-      root fs:         4               B O
+      image name      MTD   Flags
+      kernel           2     - -
+      root fs          4     B O
 
     $ bootconfig set-rootfs mtd4
       Setting current root FS to mtd4.
       Writing to NAND...
       epoch: 56679
       written: Wed Mar 28 14:33:53 UTC 2012
-      image name      MTD partition   Flags
-      kernel:          2               - -
-      root fs:         4               - -
+      image name      MTD   Flags
+      kernel           2     - -
+      root fs          4     - -
