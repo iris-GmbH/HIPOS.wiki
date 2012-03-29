@@ -13,6 +13,7 @@ When installing an update the update procedure writes the new image in the parti
 One boot config is stored per erase block at the start of the erase block.
 A boot config block consists of:
 
+* 4 bytes "magic" value: the ASCII chars 'B', 'o', 'o', 't', forming the string "Boot".
 * An epoch value, determining this block's freshness. The most current block features the highest epoch
   value. Epochs start at 1.
 * A time stamp value. This field is purely informational and is set to the time this block has been written 
