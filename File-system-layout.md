@@ -27,6 +27,7 @@ as well as snapshot maintenance scripts
 
 ## Working with snapshots
 tbd
+work in progress: https://github.com/DFE/HidaV/wiki/Overlay-Management
 
 ## Casting a new squashfs from the current overlay into the spare rootfs partition
 tbd
