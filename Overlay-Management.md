@@ -9,7 +9,7 @@ Following tools help to easy manage aufs-overlays.
     overlay-list [-a] [-v] [-h]
 
 Function:<br>
-Without parameter, this tool list all used overlays
+Without parameter, this tool list all used overlays.
 
 Options:<br>
 _-a_ list all available overlays<br>
