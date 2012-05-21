@@ -81,6 +81,8 @@ HidaV provides Linux userspace tools for viewing and maintaining image health in
       bootconfig set-rootfs <mtd>     Generate new boot configuration which sets <mtd>
                                        to contain the latest root FS image. Clear all flags.
                                        Write results to boot config partition.
+      bootconfig set-kernel-healthy   Set currently used kernel healthy flag
+      bootconfig set-rootfs-healthy   Set currently used rootfs healthy flag
     
     $ bootconfig
       epoch: 56677
