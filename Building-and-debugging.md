@@ -57,6 +57,7 @@ Some Examples:
 * `bitbake virtual/kernel` will build a designated HidaV kernel
 * `bitbake hydraip-image` will build a HidaV NAND rootfs (a read-only squashfs). "hydraip" is our internal project name; please excuse the confusion...
 * `bitbake hydraip-devimage` will build a HidaV SD/MMC rootfs (`tar.gz` to be unzipped on the SD Card's ext4 partition). Again, "hydraip" is our internal project name; please excuse the (repeated) confusion.
+* `bitbake hidav-bootable-sdcard` will provide a script at `tmp-eglibc/deploy/images/hidav/` which will build a bootable SDCard from the current build artifacts (boot loader, kernel, image, devimage). 
 
 ## clean
 `bitbake -c cleansstate <target>`
