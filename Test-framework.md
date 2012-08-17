@@ -6,6 +6,7 @@ The framework uses **Python**. All scripts haven been developed using Python 2.3
 
 # Architecture
 The framework includes the following classes:
+**insert class diagram**
 
 All tests use these classes for interaction with the device.
 
