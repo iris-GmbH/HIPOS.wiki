@@ -17,10 +17,13 @@ All sources are available from the [[repository|https://github.com/DFE/HidaV/tre
 The full documentation is created semi-automatically by Sphinx. Details can be found in the [[documentation directory|https://github.com/DFE/HidaV/tree/master/hidav-testing/integration/doc]].
 
 # Coverage
-At the moment the tests cover these areas:
+The tests that are currently available or being developed are listed below.
 
-* Network Attached Storage Integration Tests (to test the device's NAS functions)
+* Device Firmware Update Integration Tests (TODO)
+* Network Attached Storage Integration Tests
     * HTTP
+    * iSCSI (TODO)
     * NFS
     * SMB
     * WebDav
+* Root FS Overlay Integration Tests (TODO)
