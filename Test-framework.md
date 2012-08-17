@@ -5,9 +5,9 @@ used by the integration tests to e.g. connect to a device, to switch it on or of
 The framework uses **Python**. All scripts haven been developed using Python 2.3.7.
 
 # Architecture
-The framework includes the [[following classes|https://github.com/DFE/HidaV/blob/master/hidav-testing/integration/doc/classes_TestFramework.png]]:
+The framework includes the following classes:
 
-![Class diagram of the test framework](https://github.com/DFE/HidaV/blob/master/hidav-testing/integration/doc/classes_TestFramework.png)
+![Class diagram of the test framework](https://github.com/DFE/HidaV/raw/master/hidav-testing/integration/doc/classes_TestFramework.png)
 
 # Source Code
 All sources are available from the [[repository|https://github.com/DFE/HidaV/tree/master/hidav-testing/integration]]. The framework is free software under the terms of he GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
