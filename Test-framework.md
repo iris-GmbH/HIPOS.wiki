@@ -9,5 +9,8 @@ The framework includes the following classes:
 
 All tests use these classes for interaction with the device.
 
+# Source Code
+All sources are available from the [[repository|https://github.com/DFE/HidaV/tree/master/hidav-testing/integration]]. The framework is free software under the terms of he GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
+
 # Documentation
-The full documentation of the test framework is available as [[html|http://hydraip-integration:8080/view/HidaV/job/HidaV_ti81xx_incremental/lastSuccessfulBuild/artifact/hidav-testing/integration/doc/build/html/index.html]] or [[pdf|http://hydraip-integration:8080/view/HidaV/job/HidaV_ti81xx_incremental/lastSuccessfulBuild/artifact/hidav-testing/integration/doc/build/latex/HidavIntegrationTestTooling.pdf]].
+The full documentation is created semi-automatically by Sphinx. Details can be found in the [[documentation directory|https://github.com/DFE/HidaV/tree/master/hidav-testing/integration/doc]].
