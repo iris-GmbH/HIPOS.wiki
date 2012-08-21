@@ -2,7 +2,7 @@ This page describes the test framework. It allows for automatic remote control o
 used by the integration tests to e.g. connect to a device, to switch it on or off, to install packages, or to run generic commands.
 
 # Prerequisites
-The framework uses **Python**. All scripts haven been developed using Python 2.3.7.
+The framework uses **Python**. All scripts have been developed (and tested) using Python 2.3.7.
 
 # Architecture
 The framework includes the following classes:
