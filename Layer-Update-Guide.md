@@ -18,7 +18,8 @@ You may check the changes by running:
 Layers that have been changed will be marked by a '+'.
 
 **Warning:**  
-Do not run HidaV-Init (again) at this point! Doing so would initialize all submodules in the state that was last checked in, thereby rewinding the changes made by the layer update.  
+Do not run HidaV-Init (again) at this point!  
+Doing so would initialize all submodules in the state that was last checked in, thereby rewinding the changes made by the layer update.  
 
 1. Foobar
 
