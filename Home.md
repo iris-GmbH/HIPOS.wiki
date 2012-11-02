@@ -12,7 +12,7 @@ This wiki provides up-to-date documentation of our modifications and improvement
 ### Site Resources
 * [[Getting started]] with HidaV development
 * [[HidaV OE layers]] Where we are in the OpenEmbedded layer stack
-* Guide for performing a [[Layer Update]]
+* Guide for performing a [[Layer Update Guide]]
 * [[Building and Debugging]] OpenEmbedded best practices for everyday development use
 * The [[Test Framework]]
 
