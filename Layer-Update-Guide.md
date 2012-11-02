@@ -16,7 +16,7 @@ You may check the changes by running:
     
     **Warning:**  
     Do not run HidaV Init (again) at this point!  
-    Doing so would initialize all submodules in the state that was last checked in, thereby rewinding the changes made by the layer update.  
+    Doing so would initialize all submodules in the state that was last checked in, thereby rewinding the changes made by the `updaet-layers.sh` script.  
 1. Test the update, as layer updates tend to break builds:  
 `bitbake -k hydraip-devimage hydraip-image hidav-bootable-sdcard`  
 Specifying '-k' is recommended to ensure the build will not be aborted as soon as errors are encountered, but continued as long as any tasks remain that can be built independently.  
