@@ -1,6 +1,6 @@
 ### ! This page is still WIP !
 
-**Disclaimer:** Layers are maintained by the developer team. If you still find you need to do a layer update yourself, this is a rough guide to follow.
+**Disclaimer:** Layers are maintained by the developer team. If you still find you need to do a layer update yourself, this is a rough guide to follow. Problems typically encountered during this process are detailed on a [[separate page|common layer update problems]].
 
 ## Step-by-step guide
 1. Update?
