@@ -26,4 +26,4 @@ You may, of course, specify any selection of targets you wish to test.
 `git checkout master`  
 `git merge layer-update`
 
-**Note:** As all changes are made on a dedicated, separate branch, it is possible to make extra commits at any point. This may be used to enable several developers to "repair" the build silmutanously.
+**Note:** As all changes are made on a dedicated, separate branch, it is possible to make extra commits and pushes at any point. This may be used to enable several developers to "repair" the build silmutanously.
