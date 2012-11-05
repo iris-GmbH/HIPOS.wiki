@@ -21,10 +21,10 @@ You may check the changes by running:
 `bitbake -k hydraip-devimage hydraip-image hidav-bootable-sdcard`  
 Specifying '-k' is recommended to ensure the build will not be aborted as soon as errors are encountered, but continued as long as any tasks remain that can be built independently.  
 You may, of course, specify any selection of targets you wish to test.  
-1. After fixing all problems add, commit, and push all changes. (At this point, pushing is optional. See Note below.)
+1. After fixing all problems add, commit, and push all changes. 
 1. Finally, merge the layer-update branch into the master and push:  
 `git checkout master`  
 `git merge layer-update`  
 `git push`
 
-**Note:** As all changes are made on a dedicated, separate branch (layer-update), it is also possible to make commits and pushes at any point without breaking the master branch. This may be used to enable several developers to "repair" the build silmutanously. Apart from that 'layer-update' is just a local branch, i.e. pushing is optional.
+**Note:** As all changes are made on a dedicated, separate branch (layer-update), it is also possible to make commits and pushes at any point without breaking the master branch. This may be used to enable several developers to "repair" the build silmutanously.
