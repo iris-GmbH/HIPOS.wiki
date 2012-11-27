@@ -37,4 +37,4 @@ The following jobs are needed:
 3. incremental build
 Remember to check these scripts into svn.
 
-### Build and fix.
+### Build and fix
