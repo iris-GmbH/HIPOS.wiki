@@ -31,10 +31,12 @@ Simply add the new architecture as a supported platform. README should always be
 This file can be changed in Google docs and will then be updated automatically in pages referencing it via Google's "puplish to the web" option. It should always be kept up to date.
 
 ### Create new jobs for Jenkins
-The following jobs are needed:
+The following jobs are needed:  
+
 1. download sources
 2. build from scratch
 3. incremental build
+
 Remember to check these scripts into svn.
 
 ### Build and fix
