@@ -1,6 +1,6 @@
 This document is intended as a guide for integrating new BSP layers. 
 
-### Intregrate the submodule
+### Integrate the submodule
 1. Go to Github and get the URL (Git Read-Only) to the submodule in question. 
 2. Add the submodule by going into HidaV's main directory and executing:  
 `git submodule add <URL>`
