@@ -30,13 +30,13 @@ Simply add the new architecture as a supported platform. README should always be
 ### Update the graphic showing the HidaV layer stack
 This file can be changed in Google docs and will then be updated automatically in pages referencing it via Google's "puplish to the web" option. It should always be kept up to date.
 
-### Create new jobs for Jenkins
-The following jobs are needed:  
+### Create new jobs on your CI server
+If you run a Continuous Integration server (just as the HidaV team does here at DFE) the yopu might update your CI jobs. More specifically, you might want to set up jobs to
 
-1. download sources
-2. build from scratch
-3. incremental build
+1. download the package sources (interval; nightly)
+2. build the world from scratch for the hardware platform just added (interval; nightly)
+3. incremental build of the firmware for this hardware platform (triggered by every new check-in)
 
-Remember to check these scripts into svn.
+Remember to do revision control on your CI server configuration too, and check in your new jobs.
 
 ### Build and fix
