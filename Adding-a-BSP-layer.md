@@ -31,7 +31,7 @@ Simply add the new architecture as a supported platform. README should always be
 This file can be changed in Google docs and will then be updated automatically in pages referencing it via Google's "puplish to the web" option. It should always be kept up to date.
 
 ### Create new jobs on your CI server
-If you run a Continuous Integration server (just as the HidaV team does here at DFE) the yopu might update your CI jobs. More specifically, you might want to set up jobs to
+If you run a Continuous Integration server (just as the HidaV team does here at DFE) the you might want to update your CI jobs. More specifically, you might want to set up jobs to
 
 1. download the package sources (interval; nightly)
 2. build the world from scratch for the hardware platform just added (interval; nightly)
@@ -39,4 +39,4 @@ If you run a Continuous Integration server (just as the HidaV team does here at 
 
 Remember to do revision control on your CI server configuration too, and check in your new jobs.
 
-### Build and fix
+### Build (and fix)
