@@ -46,6 +46,18 @@ There are quite a few resources on the 'net that can help you with bitbake and o
 * [[The OpenEmbedded User Manual (by OpenEmbedded Team)|http://docs.openembedded.org/usermanual/usermanual.html]]
 * [[OpenEmbedded Guide by Example (by Javi Roman)|http://www.kernel-labs.org/files/openembedded-guide/openembedded-guide.html]]
 
+## Select a machine
+The target machine is determined by the value assigned to `MACHINE` in `build/conf/local.conf`.
+This configuration file is automatically generated from `build/conf/local.conf.template` and an optional file
+`build/conf/private.conf` containing private settings.
+
+The default machine should be set in the template, temporary changes should be made in private.conf. Available options are described in the template file.
+
+You need to execute `hidav-init.sh` to apply your changes.
+
+NOTE:
+Do not make any changes in `build/conf/local.conf` itself as they will be discarded the next time `hidav-init.sh` is executed.
+
 ## build
 `bitbake <target>`
 
