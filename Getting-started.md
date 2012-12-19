@@ -44,16 +44,6 @@ This will clone the HidaV project into the local sub directory `HidaV/`. Change 
 
 **2. run the init script**
 
-Run `./hidav-init.sh` in the repository root. All the git submodules (i.e. the other OE layers we're using plus an up-to-date bitbake) will be initialized and cloned. Upon completion the initialization script will report:
+Run `. ./hidav-init.sh .` (exactly like this!) in the repository root. All the git submodules (i.e. the other OE layers we're using plus an up-to-date bitbake) will be initialized and cloned. The script will also generate bblayers.conf and local.conf from their respective template files.
 
-<pre>
-***
-***
-***    You have to run the following prior build:
-***
-***    $ source /path/to/wherever/you/are/init.sh
-***
-***
-</pre>
-
-And that's what you should do: source init.sh and start building. Continue to [[Building and Debugging &gt;&gt;|Building and Debugging]].
+Continue to [[Building and Debugging &gt;&gt;|Building and Debugging]].
