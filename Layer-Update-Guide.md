@@ -1,21 +1,21 @@
 **Disclaimer:** Layers are maintained by the developer team. If you still find you need to do a layer update yourself, this is a rough guide to follow. Problems typically encountered during this process are detailed on a [[separate page|common layer update problems]].
 
 ## Step-by-step guide
-1. Perform HidaV Init to ensure a valid build environment for testing:  
-`. ./hidav-init.sh .`
+1. Perform HIPOS Init to ensure a valid build environment for testing:  
+`. ./hipos-init.sh .`
 1. Switch to layer-update branch:  
 `git checkout layer-update`  
 You may check success of this by:  
 `git branch`  
 1. Make sure this branch is current:  
 `git merge origin/master`
-1. Run the update script in HidaV's directory:  
+1. Run the update script in HIPOS's directory:  
 `./update-layers.sh`  
 You may check the changes by running:  
 `git status` 
     
     **Warning:**  
-    Do not run HidaV Init (again) at this point!  
+    Do not run HIPOS Init (again) at this point!  
     Doing so would initialize all submodules in the state that was last checked in, thereby rewinding the changes made by the `update-layers.sh` script.  
 1. Test the update, as layer updates tend to break builds:  
 `bitbake -k hydraip-devimage hydraip-image hidav-bootable-sdcard`  
