@@ -1,4 +1,4 @@
-This page describes all the steps necessary to set up a HidaV build environment from scratch. HidaV uses OpenEmbedded for building everything. Refer to [[http://www.openembedded.org]] for more information.
+This page describes all the steps necessary to set up a HIPOS build environment from scratch. HIPOS uses OpenEmbedded for building everything. Refer to [[http://www.openembedded.org]] for more information.
 
 You need to do this only *once* for every new build environment you're setting up. If you have done this already just continue to [[Building and Debugging]].
 
@@ -34,16 +34,16 @@ You only need to do this once for every new from-scratch build. We've said that 
 
 **Attention** : OpenEmbedded makes heavy use of *absolute pathnames* in all automatically generated scripts. This means that **you cannot move your build environment elsewhere after it has been initialised*. You would have to start from scratch then.
 
-**1. get HidaV**
+**1. get HIPOS**
 
-`git clone git://github.com/DFE/HidaV.git`
+`git clone git://github.com/DFE/HIPOS.git`
 
-This will clone the HidaV project into the local sub directory `HidaV/`. Change into this directory by issuing 
+This will clone the HIPOS project into the local sub directory `HIPOS/`. Change into this directory by issuing 
 
-`cd HidaV`
+`cd HIPOS`
 
 **2. run the init script**
 
-Run `. ./hidav-init.sh .` (exactly like this!) in the repository root. All the git submodules (i.e. the other OE layers we're using plus an up-to-date bitbake) will be initialized and cloned. The script will also generate bblayers.conf and local.conf from their respective template files.
+Run `. ./hipos-init.sh .` (exactly like this!) in the repository root. All the git submodules (i.e. the other OE layers we're using plus an up-to-date bitbake) will be initialized and cloned. The script will also generate bblayers.conf and local.conf from their respective template files.
 
 Continue to [[Building and Debugging &gt;&gt;|Building and Debugging]].
