@@ -11,6 +11,7 @@ Although OpenEmbedded builds sandboxes to be reproducible and build host indepen
 Here are the packages you will need for various distributions. These instructions are abbreviated excerpts from [[http://www.openembedded.org/wiki/OEandYourDistro]].
 
 ## Ubuntu based systems
+**Be sure to copy the whole line! (One way to achieve this is by pulling your mouse down instead of right when selecting the text to copy.)**
 
 `sudo apt-get install sed wget cvs subversion git-core coreutils 
 unzip texi2html texinfo libsdl1.2-dev docbook-utils gawk 
@@ -19,6 +20,7 @@ g++ desktop-file-utils chrpath libgl1-mesa-dev libglu1-mesa-dev
 mercurial autoconf automake groff libtool xterm`
 
 ## Fedora based
+**Be sure to copy the whole line! (One way to achieve this is by pulling your mouse down instead of right when selecting the text to copy.)**
 
 `sudo yum groupinstall "development tools"`
 
