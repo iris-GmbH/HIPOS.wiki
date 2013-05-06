@@ -20,9 +20,9 @@ g++ desktop-file-utils chrpath libgl1-mesa-dev libglu1-mesa-dev
 mercurial autoconf automake groff libtool xterm`
 
 ## Fedora based
-**Be sure to copy the whole line! (One way to achieve this is by pulling your mouse down instead of right when selecting the text to copy.)**
-
 `sudo yum groupinstall "development tools"`
+
+**Be sure to copy the whole line! (One way to achieve this is by pulling your mouse down instead of right when selecting the text to copy.)**
 
 `sudo yum install python m4 make wget curl ftp hg tar bzip2 gzip unzip python-psyco perl texinfo texi2html diffstat openjade  docbook-style-dsssl sed docbook-style-xsl docbook-dtds docbook-utils sed bc eglibc-devel ccache pcre pcre-devel quilt groff linuxdoc-tools patch linuxdoc-tools cmake help2man perl-ExtUtils-MakeMaker tcl-devel gettext chrpath ncurses apr SDL-devel mesa-libGL-devel mesa-libGLU-devel gnome-doc-utils autoconf automake libtool xterm`
 
