@@ -55,6 +55,10 @@ This will clone the HIPOS project into the local sub directory `HIPOS/`. Change 
 
 **2. run the init script**
 
-Run `. ./hipos-init.sh .` (exactly like this!) in the repository root. All the git submodules (i.e. the other OE layers we're using plus an up-to-date bitbake) will be initialized and cloned. The script will also generate bblayers.conf and local.conf from their respective template files.
+Run (exactly like this!):
+```
+source ./hipos-init.sh .
+```
+in the repository root. All the git submodules (i.e. the other OE layers we're using plus an up-to-date bitbake) will be initialized and cloned. The script will also generate bblayers.conf and local.conf from their respective template files.
 
 Continue to [[Building and Debugging &gt;&gt;|Building and Debugging]].
