@@ -20,7 +20,7 @@ python-pysqlite2 diffstat help2man make gcc build-essential \
 g++ desktop-file-utils chrpath libgl1-mesa-dev libglu1-mesa-dev \
 mercurial autoconf automake groff libtool xterm
 ```
-For a 64-Bit machine add: sudo apt-get install ia32-libs
+For a 64-Bit machine add: `sudo apt-get install ia32-libs`
 
 ## Fedora based
 `sudo yum groupinstall "development tools"`
@@ -53,6 +53,10 @@ You only need to do this once for every new from-scratch build. We've said that 
 This will clone the HIPOS project into the local sub directory `HIPOS/`. Change into this directory by issuing 
 
 `cd HIPOS`
+
+optional: Ein bestimmtes Commit auschecken:
+
+`git checkout 9bee8a83176d9eb8c67bfb1aa71be6755387f99b` 
 
 **2. run the init script**
 
