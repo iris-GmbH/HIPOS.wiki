@@ -54,15 +54,13 @@ This will clone the HIPOS project into the local sub directory `HIPOS/`. Change 
 
 `cd HIPOS`
 
-optional: Ein bestimmtes Commit auschecken:
-
-`git checkout 9bee8a83176d9eb8c67bfb1aa71be6755387f99b` 
+optional: Ein bestimmtes Commit auschecken: `git checkout 9bee8a83176d9eb8c67bfb1aa71be6755387f99b` 
 
 **2. run the init script**
 
 Run (exactly like this!):
 ```
-source ./hipos-init.sh .
+source ./init-open.sh .
 ```
 in the repository root. All the git submodules (i.e. the other OE layers we're using plus an up-to-date bitbake) will be initialized and cloned. The script will also generate bblayers.conf and local.conf from their respective template files.
 
