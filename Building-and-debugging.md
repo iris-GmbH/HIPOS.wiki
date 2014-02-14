@@ -11,32 +11,23 @@ If you did not set up your build environment and you need to start from scratch 
 
 You cloned the HIPOS repository in the first step, and you `cd`'d into the directory created.
 
-**3. source `hipos-init.sh`**
+**3. source `setup-build-open.sh`**
 
-The easiest way to stay up-to-date with your source tree and to initialize your build environment at the same time is to *source* the `hipos-init.sh` script. If you source the script you should provide one argument - the path of your HIPOS repository. So run
-
-`source hipos-init.sh .`
-
- \- or, if you prefer symmetry - 
-
-`. hipos-init.sh .`
+If you re-visit the HIPOS folder later, you need to execute this script in order to re-init the build environment.
 
 The script will respond:
 <pre>
 ### Shell environment set up for builds. ###
-
-You can now run 'bitbake <target>'
-
-Common targets are:
-[ ... ]
-    meta-ide-support
-
-You can also run generated qemu images with a command like 'runqemu qemux86'
+...
 </pre>
 
-**Note** that this script will put you in the subdirectory `build/`. This is your work / scratch directory.
+**Note** that this script will put you in the subdirectory `build-open/`. This is your work / scratch directory.
 
-You're now ready to bitbake your first HIPOS target.
+You're now ready to bitbake your first HIPOS target. Do not build one of the targets mentioned in the setup script. Instead, bake a real HIPOS image like that:
+
+`bitbake hipos-devimage`
+
+Because the first build takes a really long time, it's now a good idea to inspect the created HIPOS sub-folders and recipes.
 
 # OE/Bitbake best practices
 
