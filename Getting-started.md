@@ -20,10 +20,7 @@ python-pysqlite2 diffstat help2man make gcc build-essential \
 g++ desktop-file-utils chrpath libgl1-mesa-dev libglu1-mesa-dev \
 mercurial autoconf automake groff libtool xterm
 ```
-For a 64-Bit machine add 
-...
-sudo apt-get install ia32-libs
-...
+For a 64-Bit machine add: sudo apt-get install ia32-libs
 
 ## Fedora based
 `sudo yum groupinstall "development tools"`
