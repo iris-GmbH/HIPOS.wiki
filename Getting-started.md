@@ -24,8 +24,6 @@ This will clone the HIPOS project into the local sub directory `HIPOS/`. Change 
 
 `cd HIPOS`
 
-optional: Ein bestimmtes Commit auschecken: `git checkout 9bee8a83176d9eb8c67bfb1aa71be6755387f99b` 
-
 **2. run the init script**
 
 Run (exactly like this!):
