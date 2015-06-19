@@ -2,7 +2,7 @@
 
 This wiki provides up-to-date documentation of our modifications and improvements for the HIPOS-Platform.
 
-HIPOS is an Open Source, [[Yocto|https://www.yoctoproject.org/]]/[[OpenEmbedded Home|http://openembedded.org/]] based Linux distribution for embedded devices mainly from the [[DResearch Fahrzeugelektronik GmbH|http://www.dresearch-fe.de/]].
+HIPOS is an Open Source, [[Yocto|https://www.yoctoproject.org/]]/[[OpenEmbedded|http://openembedded.org/]] based Linux distribution for embedded devices mainly from the [[DResearch Fahrzeugelektronik GmbH|http://www.dresearch-fe.de/]].
 
 ## Developing and debugging
 * [[Getting started]] with HIPOS development
